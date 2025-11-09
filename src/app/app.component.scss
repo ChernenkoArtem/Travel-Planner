@@ -1,0 +1,9 @@
+.app-container {
+  display: flex;
+  gap: 40px;
+
+  & > div {
+    flex-basis: 0;
+    flex-grow: 1;
+  }
+}

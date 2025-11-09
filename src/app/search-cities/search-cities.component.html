@@ -1,0 +1,12 @@
+<div class="card flex justify-center full">
+  <p-auto-complete [(ngModel)]="optionValue"
+                   [suggestions]="cities"
+                   optionLabel="display_name"
+                   (completeMethod)="search($event)"
+                   (onSelect)="selectHandler($event)"
+                   delay="500"
+                   [placeholder]="placeholder"
+                   [showEmptyMessage]="true"
+                   emptyMessage="No cities found"
+  />
+</div>

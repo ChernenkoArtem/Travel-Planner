@@ -1,0 +1,14 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  .label {
+    display: flex;
+  }
+
+  .row {
+    display: flex;
+    gap: 20px;
+  }
+}

@@ -1,13 +1,19 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Place } from './iterfaces/place.interface';
+import { TravelPlannerService } from './services/travel-planner.service';
+import { SearchCitiesComponent } from './search-cities/search-cities.component';
+import { TravelPlansListComponent } from './travel-plans-list/travel-plans-list.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
+  imports: [SearchCitiesComponent, TravelPlansListComponent],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+  styleUrl: './app.component.scss',
 })
 export class AppComponent {
-  title = 'travel-planner';
+  constructor(private travelPlannerService: TravelPlannerService) {}
+  selectCityHandler(city: Place) {
+    this.travelPlannerService.addCityToList(city);
+  }
 }

@@ -1,0 +1,47 @@
+<form [formGroup]="form" class="form">
+  <label class="label" for="placeInput">Place Name</label>
+  <p-auto-complete
+    formControlName="placeName"
+    [suggestions]="places"
+    optionLabel="display_name"
+    optionValue="display_name"
+    placeholder="search places..."
+    (completeMethod)="search($event)"
+    [showEmptyMessage]="true"
+    emptyMessage="No places found"
+    inputId="placeInput"
+    delay="500"
+    fluid
+  />
+  @if (isInvalid('placeName')) {
+    <p-message severity="error" size="small" variant="simple">Place name is required.</p-message>
+  }
+
+  <div class="row">
+    <div>
+      <label for="date" class="label">Date</label>
+      <p-date-picker formControlName="date" [iconDisplay]="'input'" [showIcon]="true" inputId="date" />
+      @if (isInvalid('date')) {
+        <p-message severity="error" size="small" variant="simple">Date is required.</p-message>
+      }
+    </div>
+    <div>
+      <label for="duration-select" class="label">Duration</label>
+      <p-select
+        formControlName="duration"
+        [options]="durations"
+        (invalid)="isInvalid('duration')"
+        placeholder="Select a duration"
+        inputId="duration-select"
+        class="w-full"
+      />
+      @if (isInvalid('duration')) {
+        <p-message severity="error" size="small" variant="simple">Duration is required.</p-message>
+      }
+    </div>
+  </div>
+  <div class="form-controls">
+    <p-button label="Save" severity="success" (onClick)="save()" />
+    <p-button label="Cancel" severity="secondary"  (onClick)="cancel()"/>
+  </div>
+</form>

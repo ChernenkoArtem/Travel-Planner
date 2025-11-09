@@ -1,0 +1,6 @@
+  <div>
+    @for (city of $selectedCitiesList | async; track city.place_id) {
+      <app-travel-plans-card [city]="city"></app-travel-plans-card>
+    }
+  </div>
+

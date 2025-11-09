@@ -1,0 +1,28 @@
+<div class='card-container'>
+  <div class="card-header">
+    <div class="city-name">{{ city.display_name }}</div>
+    <div class="card-controls">
+      <p-button label="+ Add Places" severity="success" (onClick)="openAddForm()"/>
+      <p-button label="Remove" severity="danger"  (onClick)="removeCity()"/>
+    </div>
+  </div>
+
+  <div class="card-content">
+    @if (!city.places || city.places.length < 1) {
+      <p>No places added yet</p>
+    } @else {
+      @for (place of city.places; track place.placeName) {
+        <div class="place-card">
+          <div>{{ place.placeName }}</div>
+          <div>{{ place.date | date: 'shortDate' }} * {{ place.duration }} </div>
+          <p-button label="Remove" severity="danger"  (onClick)="removePlace(place)"/>
+          <p-button label="Edit" severity="success" (onClick)="openEditForm(place)"/>
+        </div>
+      }
+    }
+    @if (isOpenForm) {
+      <app-add-new-place-form [city]="city" [editPlace]="editPlace" (isOpenForm)="closeAddForm($event)"></app-add-new-place-form>
+    }
+  </div>
+
+</div>
