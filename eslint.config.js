@@ -2,13 +2,13 @@
 const eslint = require('@eslint/js');
 const tseslint = require('typescript-eslint');
 const angular = require('angular-eslint');
+const prettierConfig = require('eslint-config-prettier');
+const templatePlugin = require('@angular-eslint/eslint-plugin-template');
 
 module.exports = tseslint.config(
   {
     files: ['**/*.ts'],
     extends: [
-      'plugin:@angular-eslint/template/process-inline-templates',
-      'prettier',
       eslint.configs.recommended,
       ...tseslint.configs.recommended,
       ...tseslint.configs.stylistic,
@@ -37,6 +37,14 @@ module.exports = tseslint.config(
   {
     files: ['**/*.html'],
     extends: [...angular.configs.templateRecommended, ...angular.configs.templateAccessibility],
-    rules: {},
+    rules: {
+      ...templatePlugin.configs.recommended.rules,
+      '@angular-eslint/template/prefer-self-closing-tags': 'error',
+    },
+  },
+  {
+    rules: {
+      ...prettierConfig.rules,
+    },
   }
 );
