@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Place } from './iterfaces/place.interface';
 import { TravelPlannerService } from './services/travel-planner.service';
 import { SearchCitiesComponent } from './search-cities/search-cities.component';
@@ -12,7 +12,7 @@ import { TravelPlansListComponent } from './travel-plans-list/travel-plans-list.
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
-  constructor(private travelPlannerService: TravelPlannerService) {}
+  private travelPlannerService = inject(TravelPlannerService);
   selectCityHandler(city: Place) {
     this.travelPlannerService.addCityToList(city);
   }

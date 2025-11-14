@@ -1,18 +1,22 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { Observable } from 'rxjs';
 import { CityPlace, Place, TravelPlansCity } from '../iterfaces/place.interface';
 
 @Injectable({
   providedIn: 'root',
 })
 export class TravelPlannerService {
-  private readonly TRAVEL_PLANS = 'travelsPlans';
-  private selectedCitiesList = new BehaviorSubject<TravelPlansCity[]>(
+  private readonly TRAVEL_PLANS = 'travelPlans';
+  private selectedCitiesList = signal<TravelPlansCity[]>(
     this.getFromLocalStorage(this.TRAVEL_PLANS) || []
   );
-  $selectedCitiesList = this.selectedCitiesList.asObservable();
-  constructor(private http: HttpClient) {}
+
+  private http = inject(HttpClient);
+
+  getSelectedCitiesList() {
+    return this.selectedCitiesList;
+  }
 
   getCities(cityName: string): Observable<Place[]> {
     return this.http.get<Place[]>(`search?q=${cityName}&format=json&limit=5`);
@@ -23,22 +27,20 @@ export class TravelPlannerService {
   }
 
   addCityToList(city: Place) {
-    const newList = [...this.selectedCitiesList.getValue(), city];
-    this.selectedCitiesList.next(newList);
+    const newList = [...this.selectedCitiesList(), city];
+    this.selectedCitiesList.set(newList);
     this.setToLocalStorage(this.TRAVEL_PLANS, newList);
   }
 
   removeCityFromList(city: Place) {
-    const newList = this.selectedCitiesList
-      .getValue()
-      .filter(place => place.place_id !== city.place_id);
+    const newList = this.selectedCitiesList().filter(place => place.place_id !== city.place_id);
 
     this.setToLocalStorage(this.TRAVEL_PLANS, newList);
-    this.selectedCitiesList.next(newList);
+    this.selectedCitiesList.set(newList);
   }
 
   addPlaceToCityList(city: Place, place: CityPlace) {
-    const newList = this.selectedCitiesList.getValue().map(cityItem => {
+    const newList = this.selectedCitiesList().map(cityItem => {
       if (city.place_id === cityItem.place_id) {
         return {
           ...cityItem,
@@ -49,11 +51,11 @@ export class TravelPlannerService {
     });
 
     this.setToLocalStorage(this.TRAVEL_PLANS, newList);
-    this.selectedCitiesList.next(newList);
+    this.selectedCitiesList.set(newList);
   }
 
   removePlaceFromCityList(city: Place, deletePlace: CityPlace) {
-    const newList = this.selectedCitiesList.getValue().map(cityItem => {
+    const newList = this.selectedCitiesList().map(cityItem => {
       if (city.place_id === cityItem.place_id) {
         return {
           ...cityItem,
@@ -66,11 +68,11 @@ export class TravelPlannerService {
     });
 
     this.setToLocalStorage(this.TRAVEL_PLANS, newList);
-    this.selectedCitiesList.next(newList);
+    this.selectedCitiesList.set(newList);
   }
 
   editPlaceFromCityList(city: Place, editPlace: CityPlace, newValue: CityPlace) {
-    const newList = this.selectedCitiesList.getValue().map(cityItem => {
+    const newList = this.selectedCitiesList().map(cityItem => {
       if (city.place_id === cityItem.place_id) {
         return {
           ...cityItem,
@@ -88,10 +90,10 @@ export class TravelPlannerService {
     });
 
     this.setToLocalStorage(this.TRAVEL_PLANS, newList);
-    this.selectedCitiesList.next(newList);
+    this.selectedCitiesList.set(newList);
   }
 
-  private setToLocalStorage(key: string, value: any) {
+  private setToLocalStorage(key: string, value: TravelPlansCity[]) {
     localStorage.setItem(key, JSON.stringify(value));
   }
 

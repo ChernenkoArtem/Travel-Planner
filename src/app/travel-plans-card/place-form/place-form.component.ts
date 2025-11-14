@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AutoCompleteCompleteEvent, AutoCompleteModule } from 'primeng/autocomplete';
 import { DatePickerModule } from 'primeng/datepicker';
@@ -11,7 +11,7 @@ import { Button } from 'primeng/button';
 const DURATIONS = ['1 hour', '2 hours', '3 hours', 'Half day', 'Full day'];
 
 @Component({
-  selector: 'app-add-new-place-form',
+  selector: 'app-place-form',
   standalone: true,
   imports: [
     ReactiveFormsModule,
@@ -21,10 +21,10 @@ const DURATIONS = ['1 hour', '2 hours', '3 hours', 'Half day', 'Full day'];
     Message,
     Button,
   ],
-  templateUrl: './add-new-place-form.component.html',
-  styleUrl: './add-new-place-form.component.scss',
+  templateUrl: './place-form.component.html',
+  styleUrl: './place-form.component.scss',
 })
-export class AddNewPlaceFormComponent implements OnInit {
+export class PlaceFormComponent implements OnInit {
   form!: FormGroup;
   formSubmitted = false;
   durations = DURATIONS;
@@ -33,10 +33,8 @@ export class AddNewPlaceFormComponent implements OnInit {
   @Input() editPlace?: CityPlace | null = null;
   @Output() isOpenForm = new EventEmitter<boolean>();
 
-  constructor(
-    private fb: FormBuilder,
-    private travelPlannerService: TravelPlannerService
-  ) {}
+  private fb = inject(FormBuilder);
+  private travelPlannerService = inject(TravelPlannerService);
 
   ngOnInit(): void {
     this.initForm();

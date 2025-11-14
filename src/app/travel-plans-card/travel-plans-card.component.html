@@ -1,6 +1,6 @@
 <div class='card-container'>
   <div class="card-header">
-    <div class="city-name">{{ city.display_name }}</div>
+    <div class="city-name">{{ city.name }}</div>
     <div class="card-controls">
       <p-button label="+ Add Places" severity="success" (onClick)="openAddForm()"/>
       <p-button label="Remove" severity="danger"  (onClick)="removeCity()"/>
@@ -21,7 +21,7 @@
       }
     }
     @if (isOpenForm) {
-      <app-add-new-place-form [city]="city" [editPlace]="editPlace" (isOpenForm)="closeAddForm($event)"></app-add-new-place-form>
+      <app-place-form [city]="city" [editPlace]="editPlace" (isOpenForm)="closeAddForm($event)" />
     }
   </div>
 

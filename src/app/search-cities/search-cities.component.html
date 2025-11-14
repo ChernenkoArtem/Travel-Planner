@@ -1,6 +1,6 @@
 <div class="card flex justify-center full">
   <p-auto-complete [(ngModel)]="optionValue"
-                   [suggestions]="cities"
+                   [suggestions]="cities()"
                    optionLabel="display_name"
                    (completeMethod)="search($event)"
                    (onSelect)="selectHandler($event)"

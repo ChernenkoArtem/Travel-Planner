@@ -1,7 +1,5 @@
-import { Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { Place } from '../iterfaces/place.interface';
+import { Component, inject } from '@angular/core';
 import { TravelPlannerService } from '../services/travel-planner.service';
 import { TravelPlansCardComponent } from '../travel-plans-card/travel-plans-card.component';
 
@@ -12,11 +10,8 @@ import { TravelPlansCardComponent } from '../travel-plans-card/travel-plans-card
   templateUrl: './travel-plans-list.component.html',
   styleUrl: './travel-plans-list.component.scss',
 })
-export class TravelPlansListComponent implements OnInit {
-  $selectedCitiesList!: Observable<Place[]>;
-  constructor(private travelPlannerService: TravelPlannerService) {}
+export class TravelPlansListComponent {
+  private travelPlannerService = inject(TravelPlannerService);
 
-  ngOnInit(): void {
-    this.$selectedCitiesList = this.travelPlannerService.$selectedCitiesList;
-  }
+  selectedCitiesList = this.travelPlannerService.getSelectedCitiesList();
 }
